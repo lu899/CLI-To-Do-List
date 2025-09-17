@@ -1,18 +1,60 @@
+
+# CLI To-Do List
+
+A simple command-line To-Do List application written in Java. This project allows users to manage their daily tasks efficiently by adding, viewing, marking as complete, and saving tasks to a CSV file for persistence.
+
+## Features
+- Add new tasks with descriptions
+- View all tasks with their status (completed or not)
+- Mark tasks as completed
+- Save tasks to a CSV file
+- Load tasks from a CSV file (file is created automatically when saving the first task)
+
+## Project Structure
+```
+README.md
+bin/
+	App.class
+	Task.class
+	TasksCSV.class
+	ToDoList.class
+lib/
+src/
+	App.java
+	Task.java
+	TasksCSV.java
+	ToDoList.java
+```
+
 ## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+### Prerequisites
+- Java Development Kit (JDK) 8 or higher
 
-## Folder Structure
+### Compilation
+Compile the Java source files from the `src` directory:
 
-The workspace contains two folders by default, where:
+```sh
+javac -d bin src/*.java
+```
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+### Running the Application
+Run the main application from the `bin` directory:
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+```sh
+java -cp bin App
+```
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Usage
+- Follow the on-screen prompts to add, view, or complete tasks.
+- Tasks are saved to a CSV file (e.g., `Tasks.csv`) for persistence.
+- If the CSV file does not exist, it will be created automatically when you save your first task.
 
-## Dependency Management
+## Code Overview
+- `App.java`: Entry point of the application, handles user interaction.
+- `Task.java`: Represents a single task with an ID, description, and status.
+- `TasksCSV.java`: Handles saving and loading tasks to/from a CSV file.
+- `ToDoList.java`: Manages the list of tasks and related operations.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## License
+This project is licensed under the MIT License.
