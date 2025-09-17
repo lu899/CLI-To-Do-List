@@ -1,12 +1,14 @@
 import java.util.*;
 
 public class ToDoList {
-   private List<Task> myTasks = new  ArrayList<>();
+    public static final String FILENAME = "Tasks.csv";
+    private List<Task> myTasks = TasksCSV.loadTasks(FILENAME);
 
    public void addTask(Scanner scanner){
         System.out.print("Enter task description: ");
         String description = scanner.nextLine();
         int id;
+
         if(myTasks.size() > 0){
             id = myTasks.size() + 1;
         } else {
@@ -14,6 +16,7 @@ public class ToDoList {
         }
         Task task = new Task(id, description);
         myTasks.add(task);
+        TasksCSV.saveTask(myTasks, FILENAME);
         System.out.println("*****Task added successfully!!*****");
    }
 
@@ -32,6 +35,7 @@ public class ToDoList {
 
         Task task = myTasks.get(id-1);
         task.setCompleted();
+        TasksCSV.saveTask(myTasks, FILENAME);
         System.out.println("*****Task " + id + " marked completed!!*****");
    }
 
@@ -42,6 +46,7 @@ public class ToDoList {
     scanner.nextLine();
 
     Task removedTask = myTasks.remove(id-1);
+    TasksCSV.saveTask(myTasks, FILENAME);
     System.out.println(removedTask.getDescripton() + " removed Successfully!!");
    }
 }

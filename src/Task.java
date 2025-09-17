@@ -17,6 +17,14 @@ public class Task {
         return this.description;
     }
 
+    public int getId(){
+        return this.id;
+    }
+
+    public boolean getStatus(){
+        return this.completed;
+    }
+
     public String toString(){
         return completed ? id + ". " + description + " - done" : id + ". " + description + " - pending";
     }
