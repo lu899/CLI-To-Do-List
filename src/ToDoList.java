@@ -1,12 +1,11 @@
 import java.util.*;
+import javax.swing.*;
 
 public class ToDoList {
     public static final String FILENAME = "Tasks.csv";
     private List<Task> myTasks = TasksCSV.loadTasks(FILENAME);
 
-   public void addTask(Scanner scanner){
-        System.out.print("Enter task description: ");
-        String description = scanner.nextLine();
+   public void addTask(String description){
         int id;
 
         if(myTasks.size() > 0){
@@ -17,36 +16,33 @@ public class ToDoList {
         Task task = new Task(id, description);
         myTasks.add(task);
         TasksCSV.saveTask(myTasks, FILENAME);
-        System.out.println("*****Task added successfully!!*****");
    }
 
-   public void viewTasks(){
-        for(Task t : myTasks){
-            System.out.println(t.toString());
-        }
-   }
-
-   public void markComplete(Scanner scanner){
-        viewTasks();
-        System.out.print("\nEnter task id: ");
-
-        int id = scanner.nextInt();
-        scanner.nextLine();
-
+   public void markComplete(int id, JLabel tLabel){
         Task task = myTasks.get(id-1);
         task.setCompleted();
         TasksCSV.saveTask(myTasks, FILENAME);
-        System.out.println("*****Task " + id + " marked completed!!*****");
+        tLabel.setText("<html><s>" + tLabel.getText() + "</s></html>");
    }
 
-   public void deleteTask(Scanner scanner){
-    viewTasks();
-    System.out.print("\nEnter task id: ");
-    int id = scanner.nextInt();
-    scanner.nextLine();
-
-    Task removedTask = myTasks.remove(id-1);
+   public void markUncomplete(int id, JLabel tLabel){
+    Task t = myTasks.get(id-1);
+    t.setUncompleted();
     TasksCSV.saveTask(myTasks, FILENAME);
-    System.out.println(removedTask.getDescripton() + " removed Successfully!!");
+    tLabel.setText(t.getDescripton());
+   }
+
+   public void deleteTask(int id){
+    myTasks.remove(id-1);
+    TasksCSV.saveTask(myTasks, FILENAME);
+   }
+
+   public void clearAll(){
+    myTasks.clear();
+    TasksCSV.saveTask(myTasks, FILENAME);
+   }
+
+   public List<Task> getTasks(){
+    return myTasks;
    }
 }

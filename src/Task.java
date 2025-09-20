@@ -13,6 +13,10 @@ public class Task {
         this.completed = true;
     }
 
+    public void setUncompleted(){
+        this.completed = false;
+    }
+
     public String getDescripton(){
         return this.description;
     }

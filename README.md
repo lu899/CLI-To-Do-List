@@ -1,14 +1,19 @@
 
-# CLI To-Do List
 
-A simple command-line To-Do List application written in Java. This project allows users to manage their daily tasks efficiently by adding, viewing, marking as complete, and saving tasks to a CSV file for persistence.
+# Java GUI To-Do List
+
+A simple graphical To-Do List application written in Java using Swing. This project allows users to manage their daily tasks efficiently with an intuitive GUI: add, view, mark as complete/incomplete, and delete tasks, all with persistent storage in a CSV file.
 
 ## Features
+- Modern Java Swing GUI
 - Add new tasks with descriptions
 - View all tasks with their status (completed or not)
-- Mark tasks as completed
+- Mark tasks as completed or uncompleted (with strikethrough effect)
+- Delete individual tasks
+- Clear all tasks
 - Save tasks to a CSV file
 - Load tasks from a CSV file (file is created automatically when saving the first task)
+- Tooltips and keyboard shortcuts (e.g., press Enter to add a task)
 
 ## Project Structure
 ```
@@ -18,12 +23,15 @@ bin/
 	Task.class
 	TasksCSV.class
 	ToDoList.class
+	RoundedButton.class
 lib/
-src/
+
 	App.java
 	Task.java
 	TasksCSV.java
 	ToDoList.java
+	RoundedButton.java
+	trash-bin.png
 ```
 
 ## Getting Started
@@ -46,15 +54,19 @@ java -cp bin App
 ```
 
 ## Usage
-- Follow the on-screen prompts to add, view, or complete tasks.
-- Tasks are saved to a CSV file (e.g., `Tasks.csv`) for persistence.
+- Use the text field and Add button (or press Enter) to add tasks.
+- Click the checkbox to mark a task as complete/incomplete (completed tasks are shown with strikethrough).
+- Click the trash bin icon to delete a task.
+- Use the Clear All button to remove all tasks.
+- Tasks are saved to a CSV file (`Tasks.csv`) for persistence.
 - If the CSV file does not exist, it will be created automatically when you save your first task.
 
 ## Code Overview
-- `App.java`: Entry point of the application, handles user interaction.
+- `App.java`: Main GUI application, handles user interaction and layout.
 - `Task.java`: Represents a single task with an ID, description, and status.
 - `TasksCSV.java`: Handles saving and loading tasks to/from a CSV file.
 - `ToDoList.java`: Manages the list of tasks and related operations.
+- `RoundedButton.java`: Custom button with rounded corners for a modern look.
 
 ## License
 This project is licensed under the MIT License.
